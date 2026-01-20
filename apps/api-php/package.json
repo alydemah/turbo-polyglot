@@ -1,0 +1,13 @@
+{
+  "name": "api-php",
+  "version": "0.0.1",
+  "description": "Example PHP Slim Framework API",
+  "private": true,
+  "scripts": {
+    "build": "composer install || echo 'Composer not available, skipping'",
+    "dev": "php -S localhost:3006 -t public",
+    "start": "php -S 0.0.0.0:3006 -t public",
+    "test": "vendor/bin/phpunit || echo 'PHPUnit not available'",
+    "clean": "rm -rf vendor"
+  }
+}

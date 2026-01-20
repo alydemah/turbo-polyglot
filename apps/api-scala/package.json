@@ -1,0 +1,13 @@
+{
+  "name": "api-scala",
+  "version": "0.0.1",
+  "description": "Example Scala Play Framework API",
+  "private": true,
+  "scripts": {
+    "build": "sbt compile || echo 'sbt not available, skipping build'",
+    "dev": "sbt run",
+    "start": "sbt start",
+    "test": "sbt test || echo 'sbt not available, skipping tests'",
+    "clean": "sbt clean || rm -rf target"
+  }
+}

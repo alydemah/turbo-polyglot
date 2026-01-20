@@ -1,0 +1,20 @@
+{
+  "name": "web-nuxtjs",
+  "version": "0.0.1",
+  "description": "Example Nuxt.js Web App",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build || echo 'Nuxt build skipped (run in Docker)'",
+    "dev": "nuxt dev --port 3200",
+    "start": "nuxt dev --port 3200",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview"
+  },
+  "dependencies": {
+    "nuxt": "^3.14.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}

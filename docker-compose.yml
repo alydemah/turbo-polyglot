@@ -1,0 +1,255 @@
+version: "3.9"
+
+services:
+  # ============================================
+  # API Services
+  # ============================================
+
+  # TypeScript - NestJS
+  api-nestjs:
+    build:
+      context: .
+      dockerfile: apps/api-nestjs/Dockerfile
+    container_name: api-nestjs
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Go - Gin
+  api-go:
+    build:
+      context: apps/api-go
+      dockerfile: Dockerfile
+    container_name: api-go
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3001/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Python - FastAPI
+  api-python:
+    build:
+      context: apps/api-python
+      dockerfile: Dockerfile
+    container_name: api-python
+    ports:
+      - "3002:3002"
+    environment:
+      - PORT=3002
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3002/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # C# - ASP.NET Core
+  api-csharp:
+    build:
+      context: apps/api-csharp
+      dockerfile: Dockerfile
+    container_name: api-csharp
+    ports:
+      - "3003:3003"
+    environment:
+      - PORT=3003
+      - ASPNETCORE_ENVIRONMENT=Production
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3003/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Java - Spring Boot
+  api-java:
+    build:
+      context: apps/api-java
+      dockerfile: Dockerfile
+    container_name: api-java
+    ports:
+      - "3004:3004"
+    environment:
+      - PORT=3004
+      - SPRING_PROFILES_ACTIVE=production
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3004/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Scala - Play Framework
+  api-scala:
+    build:
+      context: apps/api-scala
+      dockerfile: Dockerfile
+    container_name: api-scala
+    ports:
+      - "3005:3005"
+    environment:
+      - PORT=3005
+      - APPLICATION_SECRET=changeme-in-production
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3005/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # PHP - Slim
+  api-php:
+    build:
+      context: apps/api-php
+      dockerfile: Dockerfile
+    container_name: api-php
+    ports:
+      - "3006:3006"
+    environment:
+      - PORT=3006
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3006/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Ruby - Sinatra
+  api-ruby:
+    build:
+      context: apps/api-ruby
+      dockerfile: Dockerfile
+    container_name: api-ruby
+    ports:
+      - "3007:3007"
+    environment:
+      - PORT=3007
+      - RACK_ENV=production
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3007/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # ============================================
+  # Web Services
+  # ============================================
+
+  # Angular
+  web-angular:
+    build:
+      context: .
+      dockerfile: apps/web-angular/Dockerfile
+    container_name: web-angular
+    ports:
+      - "4200:4200"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:4200"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # React (Vite)
+  web-react:
+    build:
+      context: .
+      dockerfile: apps/web-react/Dockerfile
+    container_name: web-react
+    ports:
+      - "5173:5173"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5173"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Vue (Vite)
+  web-vue:
+    build:
+      context: .
+      dockerfile: apps/web-vue/Dockerfile
+    container_name: web-vue
+    ports:
+      - "5174:5174"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5174"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Astro
+  web-astro:
+    build:
+      context: .
+      dockerfile: apps/web-astro/Dockerfile
+    container_name: web-astro
+    ports:
+      - "4321:4321"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:4321"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Next.js
+  web-nextjs:
+    build:
+      context: .
+      dockerfile: apps/web-nextjs/Dockerfile
+    container_name: web-nextjs
+    ports:
+      - "3100:3100"
+    environment:
+      - NODE_ENV=production
+      - PORT=3100
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3100"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Nuxt.js
+  web-nuxtjs:
+    build:
+      context: .
+      dockerfile: apps/web-nuxtjs/Dockerfile
+    container_name: web-nuxtjs
+    ports:
+      - "3200:3200"
+    environment:
+      - NODE_ENV=production
+      - PORT=3200
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3200"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+# ============================================
+# Networks
+# ============================================
+networks:
+  default:
+    name: turbo-polyglot-network
+    driver: bridge

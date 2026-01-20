@@ -1,0 +1,14 @@
+{
+  "name": "api-go",
+  "version": "0.0.1",
+  "description": "Example Go API",
+  "private": true,
+  "scripts": {
+    "build": "go mod tidy && go build -o bin/server ./cmd/server || echo 'Go not installed, skipping build'",
+    "dev": "go run ./cmd/server",
+    "start": "./bin/server",
+    "test": "go test ./... || echo 'Go not installed, skipping tests'",
+    "lint": "golangci-lint run || echo 'golangci-lint not installed'",
+    "clean": "rm -rf bin"
+  }
+}

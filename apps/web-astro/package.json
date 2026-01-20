@@ -1,0 +1,16 @@
+{
+  "name": "web-astro",
+  "version": "0.0.1",
+  "description": "Example Astro Web App",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build",
+    "dev": "astro dev --port 4321",
+    "start": "astro dev --port 4321",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  }
+}

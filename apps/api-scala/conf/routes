@@ -1,0 +1,2 @@
+GET     /api                controllers.ApiController.hello
+GET     /api/health         controllers.ApiController.health

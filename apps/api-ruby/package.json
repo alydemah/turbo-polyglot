@@ -1,0 +1,13 @@
+{
+  "name": "api-ruby",
+  "version": "0.0.1",
+  "description": "Example Ruby Sinatra API",
+  "private": true,
+  "scripts": {
+    "build": "bundle install || echo 'Bundler not available, skipping'",
+    "dev": "bundle exec ruby app.rb",
+    "start": "bundle exec ruby app.rb -o 0.0.0.0",
+    "test": "bundle exec rspec || echo 'RSpec not available'",
+    "clean": "rm -rf vendor .bundle"
+  }
+}

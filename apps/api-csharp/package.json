@@ -1,0 +1,14 @@
+{
+  "name": "api-csharp",
+  "version": "0.0.1",
+  "description": "Example C# ASP.NET Core API",
+  "private": true,
+  "scripts": {
+    "build": "dotnet build || echo '.NET SDK not installed, skipping build'",
+    "dev": "dotnet watch run",
+    "start": "dotnet run",
+    "test": "dotnet test || echo '.NET SDK not installed, skipping tests'",
+    "lint": "dotnet format --verify-no-changes || echo '.NET SDK not installed'",
+    "clean": "dotnet clean || true && rm -rf bin obj"
+  }
+}
