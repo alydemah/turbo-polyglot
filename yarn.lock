@@ -369,12 +369,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@angular/compiler@npm:^19.0.0":
-  version: 19.2.18
-  resolution: "@angular/compiler@npm:19.2.18"
+"@angular/compiler@npm:^19.2.20":
+  version: 19.2.20
+  resolution: "@angular/compiler@npm:19.2.20"
   dependencies:
     tslib: "npm:^2.3.0"
-  checksum: 10c0/7827ea7e171823bfc40d9d024fad896c1c790214b8c577b0cb5850578c3a9d40d465495ab9d7ae2725fb659f1ab6cae017995849200d4e26ea972fddeac8e046
+  checksum: 10c0/067ed805c550485f74437d38c9a8168e9b92cab8d5660b068e038e50c2ec2f3f3223cf2ffc267b80e9fb107c57880026800ba4d7a92a193167042af3ba7a0b17
   languageName: node
   linkType: hard
 
@@ -20972,7 +20972,7 @@ __metadata:
     "@angular/animations": "npm:^19.0.0"
     "@angular/cli": "npm:^19.0.0"
     "@angular/common": "npm:^19.0.0"
-    "@angular/compiler": "npm:^19.0.0"
+    "@angular/compiler": "npm:^19.2.20"
     "@angular/compiler-cli": "npm:^19.0.0"
     "@angular/core": "npm:^19.0.0"
     "@angular/forms": "npm:^19.0.0"
